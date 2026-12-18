@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05070c" />
+  <title>StudyVault - Study Syllabus &amp; Timetable Tracker</title>
+  <style>
+    :root {
+      --bg: #05070c;
+      --surface: #0e131f;
+      --surface-2: #151c2e;
+      --surface-3: #1b2438;
+      --border: #232d45;
+      --border-hover: #4f46e5;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6, 182, 212, 0.14);
+      --cyan-border: rgba(6, 182, 212, 0.35);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.14);
+      --danger-border: rgba(244, 63, 94, 0.35);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+    /* Layout helpers */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 7, 12, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .pct-pill {
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #34d399;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-2);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-icon {
+      padding: 8px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-emerald {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: #34d399;
+    }
+
+    .btn-emerald:hover {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: var(--emerald);
+    }
+
+    .btn-cyan {
+      background: var(--cyan-bg);
+      border-color: var(--cyan-border);
+      color: #22d3ee;
+    }
+
+    .btn-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: #fbbf24;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: #fb7185;
+    }
+
+    .btn-danger:hover {
+      background: rgba(244, 63, 94, 0.25);
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11px;
+    }
+
+    /* Main Tabs */
+    .main-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .nav-tab:hover { color: #fff; }
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 18px 0 90px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-card {
+      margin-bottom: 16px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .badge-emerald { background: var(--emerald-bg); border-color: var(--emerald-border); color: #34d399; }
+    .badge-amber { background: var(--amber-bg); border-color: var(--amber-border); color: #fbbf24; }
+    .badge-cyan { background: var(--cyan-bg); border-color: var(--cyan-border); color: #22d3ee; }
+    .badge-indigo { background: rgba(99, 102, 241, 0.15); border-color: rgba(99, 102, 241, 0.35); color: #a5b4fc; }
+
+    .big-pct {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .count-chip {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 12px;
+      padding: 1px;
+    }
+
+    .progress-track.sm {
+      height: 7px;
+      margin-top: 0;
+      padding: 0;
+      border: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.done {
+      background: var(--emerald);
+    }
+
+    /* Breadcrumbs & Back */
+    .sticky-back-bar {
+      position: sticky;
+      top: 108px;
+      z-index: 25;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(5, 7, 12, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .crumb-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-family: inherit;
+    }
+
+    .crumb-btn:hover { color: #fff; background: var(--surface); }
+    .crumb-btn.active { color: #a5b4fc; background: rgba(99, 102, 241, 0.14); }
+
+    /* Grids */
+    .grid-subjects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-chapters {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-classes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .subject-card, .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .subject-card { cursor: pointer; }
+    .subject-card:hover, .chapter-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .chapter-card.is-done {
+      border-color: var(--emerald-border);
+      background: rgba(16, 185, 129, 0.04);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .folder-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: #a5b4fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .subject-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .subject-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Class Tick Box */
+    .class-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+
+    .class-box:hover { border-color: var(--primary); }
+    .class-box:active { transform: scale(0.97); }
+    .class-box.checked {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: #6ee7b7;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid #4b5563;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .check-circle.round { border-radius: 99px; width: 24px; height: 24px; }
+    .check-circle.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    .class-label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .class-box.checked .class-label {
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    /* Search & Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 13px;
+      padding: 9px 12px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .input-inline {
+      width: 64px;
+      text-align: center;
+      padding: 6px 8px;
+      font-weight: 700;
+    }
+
+    .time-input {
+      width: auto;
+      padding: 6px 8px;
+      font-weight: 700;
+    }
+
+    /* Timetable Slots */
+    .shift-card {
+      margin-bottom: 16px;
+      border-color: var(--cyan-border);
+    }
+
+    .shift-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .control-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+    }
+
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slot-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .slot-row.locked { border-color: var(--amber-border); }
+    .slot-row.done {
+      border-color: var(--emerald-border);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .slot-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .slot-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #a5b4fc;
+    }
+
+    .slot-row.done .slot-time { color: #34d399; }
+
+    .slot-subject {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 3px;
+      letter-spacing: 0.01em;
+    }
+
+    .slot-row.done .slot-subject {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .slot-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 500px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-box.sm { max-width: 380px; }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .modal-title { font-size: 16px; font-weight: 800; color: #fff; }
+    .form-group { margin-bottom: 12px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #d1d5db;
+      margin-bottom: 6px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .mode-btn.active { background: var(--primary); color: #fff; }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      max-width: 440px;
+      margin-left: auto;
+      z-index: 80;
+      background: var(--surface-2);
+      border: 1px solid var(--emerald-border);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .big-pct { font-size: 26px; }
+      .grid-classes { grid-template-columns: repeat(2, 1fr); }
+      .sticky-back-bar { top: 132px; }
+      .hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Toolbar -->
+  <header>
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand" onclick="switchMainTab('syllabus'); navigateHome();">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-title">StudyVault</span>
+              <span id="headerPctPill" class="pct-pill">0.00%</span>
+            </div>
+            <div class="brand-sub">Study Syllabus &amp; Timetable Tracker</div>
+          </div>
+        </div>
+
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-emerald" onclick="handleInstallClick()" title="Add to Home Screen">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+            <span class="hide-xs">Add to Home Screen</span>
+          </button>
+
+          <button type="button" class="btn btn-primary" onclick="openBulkModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>Bulk Add</span>
+          </button>
+
+          <button type="button" class="btn btn-icon" onclick="exportBackup()" title="Export JSON Backup">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="btn btn-icon" onclick="triggerImportBackup()" title="Import JSON Backup">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" onchange="handleImportFile(event)" />
+
+          <button type="button" class="btn btn-icon" onclick="promptResetAll()" title="Reset Default Data">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Exactly 2 Main Navigation Tabs -->
+      <nav class="main-nav" aria-label="Main Navigation">
+        <button type="button" id="tabBtnSyllabus" class="nav-tab active" onclick="switchMainTab('syllabus')">
+          📚 <span id="tabSyllabusText">Syllabus (876)</span>
+        </button>
+        <button type="button" id="tabBtnTimetable" class="nav-tab" onclick="switchMainTab('timetable')">
+          ⏰ <span id="tabTimetableText">Daily Timetable</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="container">
+
+    <!-- TAB 1: SYLLABUS TRACKER -->
+    <section id="sectionSyllabus">
+      <div class="card summary-card">
+        <div class="summary-top">
+          <div>
+            <span class="badge badge-emerald" style="margin-bottom:8px;">Overall Syllabus Progress</span>
+            <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
+              <div id="overallPctText" class="big-pct">0.00%</div>
+              <span id="overallCountText" class="count-chip">0 / 876 Classes</span>
+            </div>
+            <div id="overallMetaText" style="font-size:12px; color:var(--text-muted); margin-top:6px;">
+              876 classes remaining across 8 subjects
+            </div>
+          </div>
+          <div>
+            <span class="badge">Live 2-Decimal Accuracy</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="overallProgressBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div id="breadcrumbBar" class="breadcrumbs"></div>
+      <div id="syllabusContainer"></div>
+    </section>
+
+    <!-- TAB 2: DAILY TIMETABLE -->
+    <section id="sectionTimetable" class="hidden">
+      <div class="card summary-card">
+        <div class="summary-top">
+          <div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <span class="badge badge-indigo">11 Daily Slots</span>
+              <span id="mathLockBadge" class="badge badge-amber">🔒 MATH (06:30 AM - 09:30 AM) Locked</span>
+              <span id="shiftBadge" class="badge badge-cyan hidden">Shifted +0m</span>
+            </div>
+            <div style="display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;">
+              <div id="ttPctText" class="big-pct">0.00%</div>
+              <span id="ttCountText" class="count-chip">0 / 11 Slots Done</span>
+            </div>
+            <div id="ttHoursText" style="font-size:12px; color:var(--text-muted); margin-top:6px;">
+              Completed: 0.0 hrs / Total: 9.0 hrs
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="autoSyncBtn" class="btn btn-emerald" onclick="toggleAutoSync()">
+              🔄 Auto-Sync: ON
+            </button>
+            <button type="button" class="btn btn-primary" onclick="shuffleTimetable()">
+              🔀 Shuffle / Refresh Routine
+            </button>
+            <button type="button" class="btn" onclick="resetTimetableTicks()">
+              Reset Ticks
+            </button>
+            <button type="button" class="btn" onclick="resetOriginalOrder()">
+              Original Order
+            </button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="ttProgressBar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Late Start / Time-Shift Calculator -->
+      <div class="card shift-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div>
+            <h3 style="font-size:14px; font-weight:800; color:#22d3ee;">⏰ Late Start / Time-Shift Calculator</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+              Subah late pahunche (jaise 12 min)? Sabhi 11 slots apni duration barkarar rakhte hue aage shift ho jayenge.
+            </p>
+          </div>
+          <span id="shiftStartText" class="badge">Start: 06:30 AM (On Time)</span>
+        </div>
+
+        <div class="shift-controls">
+          <div class="control-group">
+            <button type="button" class="btn btn-sm btn-cyan" onclick="addShiftMinutes(5)">+5m</button>
+            <button type="button" class="btn btn-sm btn-cyan" onclick="addShiftMinutes(10)">+10m</button>
+            <button type="button" class="btn btn-sm btn-cyan" onclick="addShiftMinutes(15)">+15m</button>
+            <button type="button" class="btn btn-sm btn-cyan" onclick="addShiftMinutes(30)">+30m</button>
+          </div>
+
+          <div class="control-group">
+            <label for="lateMinsInput" style="font-size:11px; color:var(--text-muted); font-weight:700;">Late (min):</label>
+            <input type="number" id="lateMinsInput" class="input input-inline" value="12" min="-180" max="360" />
+            <button type="button" class="btn btn-sm btn-cyan" onclick="applyLateMins()">Shift</button>
+          </div>
+
+          <div class="control-group">
+            <label for="startTimePicker" style="font-size:11px; color:var(--text-muted); font-weight:700;">Start At:</label>
+            <input type="time" id="startTimePicker" class="input time-input" value="06:42" />
+            <button type="button" class="btn btn-sm btn-primary" onclick="applyStartTime()">Set</button>
+          </div>
+
+          <button type="button" class="btn btn-sm btn-danger" onclick="resetScheduleShift()">Reset Times</button>
+        </div>
+      </div>
+
+      <div id="timetableContainer" class="slot-list"></div>
+    </section>
+
+  </main>
+
+  <!-- Bulk Add Modal -->
+  <div id="bulkModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">+ Bulk Add Subject / Chapters</div>
+          <div style="font-size:11px; color:var(--text-muted);">Current Affairs ya koi bhi naya folder 1 click me banayein</div>
+        </div>
+        <button type="button" class="btn btn-icon" onclick="closeModal('bulkModal')" aria-label="Close">✕</button>
+      </div>
+
+      <form onsubmit="handleBulkSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="bulkTargetSelect">Destination</label>
+          <select id="bulkTargetSelect" class="select" onchange="toggleBulkTargetUI()"></select>
+        </div>
+
+        <div id="bulkNewNameGroup" class="form-group">
+          <label class="form-label" for="bulkNewSubjectName">New Subject Name *</label>
+          <input type="text" id="bulkNewSubjectName" class="input" placeholder="e.g., Current Affairs, Polity, Static GK" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Creation Mode</label>
+          <div class="mode-switch">
+            <button type="button" id="modeBtnAuto" class="mode-btn active" onclick="setBulkMode('auto')">Auto Mode</button>
+            <button type="button" id="modeBtnPaste" class="mode-btn" onclick="setBulkMode('paste')">Paste List</button>
+            <button type="button" id="modeBtnDirect" class="mode-btn" onclick="setBulkMode('direct')">Direct Classes</button>
+          </div>
+        </div>
+
+        <div id="panelAuto">
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="btn btn-sm" onclick="applyPreset('Month', 12, 4)">Current Affairs 12×4</button>
+            <button type="button" class="btn btn-sm" onclick="applyPreset('Topic', 15, 3)">15 Topics × 3</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+            <div class="form-group">
+              <label class="form-label" for="autoPrefix">Prefix</label>
+              <input type="text" id="autoPrefix" class="input" value="Chapter" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="autoChapters">Chapters</label>
+              <input type="number" id="autoChapters" class="input" min="1" max="150" value="12" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="autoClasses">Classes/Ch</label>
+              <input type="number" id="autoClasses" class="input" min="1" max="200" value="4" />
+            </div>
+          </div>
+        </div>
+
+        <div id="panelPaste" class="hidden">
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label class="form-label" for="pasteInput" style="margin:0;">Har line me Chapter - Count likhein</label>
+              <button type="button" class="btn btn-sm" onclick="fillPasteSample()">Sample</button>
+            </div>
+            <textarea id="pasteInput" class="textarea" rows="5" placeholder="Awards &amp; Honours - 4&#10;Sports - 6&#10;Appointments - 3"></textarea>
+          </div>
+        </div>
+
+        <div id="panelDirect" class="hidden">
+          <div class="form-group">
+            <label class="form-label" for="directCountInput">Total Direct Classes (1 to N)</label>
+            <input type="number" id="directCountInput" class="input" min="1" max="500" value="30" />
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('bulkModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Now</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Single Chapter Modal -->
+  <div id="addChapterModal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div class="modal-title">+ Add Chapter</div>
+        <button type="button" class="btn btn-icon" onclick="closeModal('addChapterModal')">✕</button>
+      </div>
+      <form onsubmit="handleAddChapterSubmit(event)">
+        <div class="form-group">
+          <label class="form-label" for="newChapterName">Chapter Name *</label>
+          <input type="text" id="newChapterName" class="input" required placeholder="e.g., Practice Set 1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="newChapterCount">Number of Classes *</label>
+          <input type="number" id="newChapterCount" class="input" min="1" max="300" value="5" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('addChapterModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Chapter</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Chapter Count Modal -->
+  <div id="editChapterModal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div class="modal-title">Edit Chapter &amp; Class Count</div>
+        <button type="button" class="btn btn-icon" onclick="closeModal('editChapterModal')">✕</button>
+      </div>
+      <form onsubmit="handleEditChapterSubmit(event)">
+        <input type="hidden" id="editChapterIdx" />
+        <div class="form-group">
+          <label class="form-label" for="editChapterName">Chapter Name *</label>
+          <input type="text" id="editChapterName" class="input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="editChapterCount">Total Classes *</label>
+          <input type="number" id="editChapterCount" class="input" min="1" max="500" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" onclick="closeModal('editChapterModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Install / Add to Home Screen Info Modal -->
+  <div id="installModal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div class="modal-title">Add StudyVault to Home Screen</div>
+        <button type="button" class="btn btn-icon" onclick="closeModal('installModal')">✕</button>
+      </div>
+      <div style="font-size:12px; color:#d1d5db; display:flex; flex-direction:column; gap:10px;">
+        <div class="card" style="padding:12px; box-shadow:none; background:var(--bg);">
+          <div style="font-weight:800; color:#34d399; margin-bottom:4px;">Android (Chrome / Edge / Brave):</div>
+          <div>1. Upar right corner me <strong>Menu (⋮)</strong> tap karein.</div>
+          <div>2. <strong>"Add to Home screen"</strong> ya <strong>"Install app"</strong> chunein.</div>
+        </div>
+        <div class="card" style="padding:12px; box-shadow:none; background:var(--bg);">
+          <div style="font-weight:800; color:#a5b4fc; margin-bottom:4px;">iPhone / iPad (Safari):</div>
+          <div>1. Neeche <strong>Share</strong> icon tap karein.</div>
+          <div>2. <strong>"Add to Home Screen"</strong> par tap karein.</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="closeModal('installModal')">Got It</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-header">
+        <div id="confirmTitle" class="modal-title">Confirm Action</div>
+        <button type="button" class="btn btn-icon" onclick="closeModal('confirmModal')">✕</button>
+      </div>
+      <p id="confirmMsg" style="font-size:13px; color:var(--text-muted); margin-bottom:6px;"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('confirmModal')">Cancel</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toastBanner" class="toast hidden">
+    <span id="toastText">Saved!</span>
+    <button type="button" id="toastActionBtn" class="btn btn-sm btn-emerald hidden">Undo</button>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'studyvault_v9_phy88';
+
+    // Exact 8 Preloaded Subject Folders (Total = 876 Classes)
+    const DEFAULT_SYLLABUS = [
+      {
+        id: 'maths',
+        name: 'Maths',
+        directClasses: false,
+        chapters: [
+          { name: 'Number System', total: 18 },
+          { name: 'LCM & HCF', total: 7 },
+          { name: 'Time And Work', total: 10 },
+          { name: 'Pipes and Cistern', total: 5 },
+          { name: 'Ratio & Proportion', total: 6 },
+          { name: 'आयु (Age)', total: 2 },
+          { name: 'सिक्कों पर आधारित प्रश्न', total: 3 },
+          { name: 'Proportion', total: 2 },
+          { name: 'Partnership (साझेदारी)', total: 4 },
+          { name: 'Mixture and Alligation', total: 6 },
+          { name: 'औसत (Average)', total: 13 },
+          { name: 'Percentage (प्रतिशत)', total: 10 },
+          { name: 'Profit and Loss (लाभ और हानि)', total: 7 },
+          { name: 'Discount (बट्टा)', total: 5 },
+          { name: 'Dishonest Shopkeeper', total: 1 },
+          { name: 'साधारण ब्याज (Simple Interest)', total: 5 },
+          { name: 'Compound Interest (चक्रवृद्धि ब्याज)', total: 9 },
+          { name: 'Simple Interest (Installment)', total: 1 },
+          { name: 'Compound Interest (Installment)', total: 1 },
+          { name: 'Time Speed Distance', total: 12 },
+          { name: 'Boat and stream नाव और धारा', total: 2 },
+          { name: 'क्षेत्रमिति (Mensuration)', total: 12 },
+          { name: 'Mensuration 3D', total: 8 },
+          { name: 'Geometry', total: 27 },
+          { name: 'Trigonometry (त्रिकोणमिति)', total: 12 },
+          { name: 'Height and Distance', total: 3 },
+          { name: 'Surds and Indices', total: 4 },
+          { name: 'Square and Square Root', total: 2 },
+          { name: 'Simplification (सरलीकरण)', total: 2 },
+          { name: 'Decimal & Fraction', total: 2 },
+          { name: 'A.P & G.P', total: 4 },
+          { name: 'Linear Equation', total: 1 },
+          { name: 'Quadratic Equation', total: 3 },
+          { name: 'Algebra', total: 6 },
+          { name: 'STATISTICS (सांख्यिकी)', total: 3 },
+          { name: 'Permutation & Combination', total: 3 },
+          { name: 'PROBABILITY (प्रायिकता)', total: 3 },
+          { name: 'Coordinate Geometry', total: 3 },
+          { name: 'DATA INTERPRETATION', total: 2 }
+        ]
+      },
+      {
+        id: 'reasoning',
+        name: 'Reasoning',
+        directClasses: false,
+        chapters: [
+          { name: 'Blood Relation', total: 8 },
+          { name: 'Seating Arrangement', total: 3 },
+          { name: 'Direction Test', total: 8 },
+          { name: 'Clock (घड़ी)', total: 12 },
+          { name: 'Dice (पासा)', total: 8 },
+          { name: 'Inequality', total: 4 },
+          { name: 'Mathematical Operations', total: 3 },
+          { name: 'Dictionary Test', total: 2 },
+          { name: 'Logical Sequence of words', total: 1 },
+          { name: 'Calendar', total: 12 },
+          { name: 'Alphabet Test', total: 6 },
+          { name: 'Number series', total: 7 },
+          { name: 'Series', total: 2 },
+          { name: 'Missing Number', total: 5 },
+          { name: 'Syllogism (न्याय निगमन)', total: 11 },
+          { name: 'Ranking Test', total: 5 },
+          { name: 'Venn Diagram', total: 2 },
+          { name: 'Coding-Decoding', total: 7 },
+          { name: 'Word Formation', total: 1 },
+          { name: 'Conditional Number/Letter/Sign', total: 1 },
+          { name: 'Decision Making', total: 6 },
+          { name: 'Puzzle', total: 4 },
+          { name: 'मानसिक अभिरुचि', total: 4 },
+          { name: 'Logical Reasoning', total: 6 },
+          { name: 'Counting of Figures', total: 3 },
+          { name: 'Cube and Cuboid', total: 3 },
+          { name: 'Non verbal', total: 4 },
+          { name: 'Arithmetical Reasoning', total: 1 },
+          { name: 'Age', total: 1 },
+          { name: 'Data sufficiency', total: 4 },
+          { name: 'Matrix (आव्यूह)', total: 2 },
+          { name: 'Input output', total: 7 }
+        ]
+      },
+      {
+        id: 'biology',
+        name: 'Biology',
+        directClasses: false,
+        chapters: [
+          { name: 'Blood (रक्त)', total: 6 },
+          { name: 'Blood Groups', total: 2 },
+          { name: 'Circulatory System', total: 3 },
+          { name: 'Heart हृदय', total: 4 },
+          { name: 'Skeleton System', total: 3 },
+          { name: 'Joints', total: 2 },
+          { name: 'Muscular System', total: 2 },
+          { name: 'Respiratory System', total: 7 },
+          { name: 'Nervous System', total: 5 },
+          { name: 'Reproductive System', total: 7 },
+          { name: 'Excretory System', total: 4 },
+          { name: 'Endocrine System', total: 8 },
+          { name: 'Digestive System', total: 10 },
+          { name: 'Cell', total: 4 },
+          { name: 'Cell organelles', total: 8 },
+          { name: 'Cell Division', total: 4 },
+          { name: 'Classification', total: 10 },
+          { name: 'Fungal Diseases', total: 1 },
+          { name: 'Genetic Diseases', total: 3 },
+          { name: 'Animal Classification', total: 2 },
+          { name: 'Plant Classification', total: 5 },
+          { name: 'Plant Morphology', total: 2 },
+          { name: 'Plant Tissue', total: 1 },
+          { name: 'Plant Hormones', total: 4 },
+          { name: 'Diseases', total: 4 },
+          { name: 'पोषण/Nutrition', total: 3 },
+          { name: 'Genetics', total: 2 },
+          { name: 'Ecology', total: 1 },
+          { name: 'Evolution', total: 3 }
+        ]
+      },
+      {
+        id: 'physics',
+        name: 'Physics',
+        directClasses: false,
+        chapters: [
+          { name: 'Light (प्रकाश)', total: 11 },
+          { name: 'Refraction अपवर्तन', total: 8 },
+          { name: 'Scattering प्रकीर्णन', total: 1 },
+          { name: 'वायुमंडलीय अपवर्तन', total: 1 },
+          { name: 'पूर्ण आंतरिक परावर्तन', total: 1 },
+          { name: 'ध्रुवण (Polarisation)', total: 1 },
+          { name: 'मानव नेत्र (Human Eye)', total: 2 },
+          { name: 'विद्युत (Electricity)', total: 1 },
+          { name: 'Electric Potential वैद्युत विभव', total: 2 },
+          { name: 'Electric Resistance', total: 2 },
+          { name: "Ohm's Law ओम का नियम", total: 1 },
+          { name: 'Combination of Resistance', total: 3 },
+          { name: 'ELECTRIC CIRCUIT', total: 2 },
+          { name: 'KWH (किलोवाट-घंटा)', total: 1 },
+          { name: 'HEATING EFFECT OF ELECTRIC', total: 2 },
+          { name: 'MAGNETISM (चुंबकत्व)', total: 9 },
+          { name: 'Units (मात्रक)', total: 2 },
+          { name: 'मापक यंत्र', total: 3 },
+          { name: 'Motion (गति)', total: 8 },
+          { name: 'Laws of Motion गति के नियम', total: 4 },
+          { name: 'कार्य ऊर्जा एवं शक्ति', total: 4 },
+          { name: 'GRAVITATION (गुरुत्वाकर्षण)', total: 3 },
+          { name: 'ठोसों के यांत्रिक गुण', total: 2 },
+          { name: 'द्रवों के यांत्रिक गुण', total: 3 },
+          { name: 'Wave तरंग', total: 1 },
+          { name: 'ध्वनि Sound', total: 4 },
+          { name: 'Heat and Temperature', total: 3 }
+        ]
+      },
+      {
+        id: 'geography',
+        name: 'Geography',
+        directClasses: false,
+        chapters: [
+          { name: 'One Liners', total: 1 },
+          { name: 'भारत का सामान्य परिचय', total: 2 },
+          { name: 'भारत के सुदूरस्थ बिंदु', total: 2 },
+          { name: 'भारत के पड़ोसी देश', total: 1 },
+          { name: 'भारत के प्रमुख चैनल', total: 8 },
+          { name: 'भारत का भौतिक प्रदेश', total: 1 },
+          { name: 'भारत का समुद्री क्षेत्र', total: 8 },
+          { name: 'प्रायद्वीपीय भारत', total: 8 },
+          { name: 'भारतीय नदी तंत्र', total: 2 },
+          { name: 'भारत की प्रमुख झीलें', total: 3 },
+          { name: 'भारत की प्रमुख मिट्टियां', total: 2 },
+          { name: 'भारतीय कृषि', total: 2 },
+          { name: 'प्राकृतिक वनस्पति', total: 1 },
+          { name: 'भारत के प्रमुख खनिज', total: 1 },
+          { name: 'ऊर्जा संसाधन', total: 2 },
+          { name: 'उद्योग', total: 1 },
+          { name: 'जनजाति', total: 3 },
+          { name: 'परिवहन', total: 4 },
+          { name: 'जलवायु', total: 2 },
+          { name: 'जनगणना', total: 1 },
+          { name: 'सौरमंडल', total: 7 },
+          { name: 'अक्षांश और देशांतर', total: 2 },
+          { name: 'चट्टान और भूकंप', total: 2 },
+          { name: 'वायुमंडल', total: 3 },
+          { name: 'ज्वालामुखी', total: 1 },
+          { name: 'स्थानीय पवने', total: 1 },
+          { name: 'पृथ्वी की आंतरिक संरचना', total: 2 },
+          { name: 'महाद्वीप', total: 6 }
+        ]
+      },
+      {
+        id: 'history',
+        name: 'History',
+        directClasses: true,
+        chapters: [
+          { name: 'All Chapters Combined (Class 1 to 60)', total: 60 }
+        ]
+      },
+      {
+        id: 'chemistry',
+        name: 'Chemistry',
+        directClasses: false,
+        chapters: [
+          { name: 'Matter पदार्थ', total: 5 },
+          { name: 'Properties of matter', total: 8 },
+          { name: 'Atoms & Molecules', total: 5 },
+          { name: 'Structure of Atom', total: 6 },
+          { name: 'Chemical Reaction', total: 4 },
+          { name: 'Miscellaneous++', total: 6 },
+          { name: 'Metal non Metal', total: 3 },
+          { name: 'Periodic Table', total: 3 },
+          { name: 'Acid base and Salt', total: 2 },
+          { name: 'Uses of Acid Base', total: 5 },
+          { name: 'Chemistry In Daily Life', total: 7 },
+          { name: 'Alloys', total: 1 },
+          { name: 'Carbon And Its Compound', total: 1 }
+        ]
+      },
+      {
+        id: 'economics',
+        name: 'Economics',
+        directClasses: false,
+        chapters: [
+          { name: 'अर्थव्यवस्था में उद्योग क्षेत्र', total: 1 },
+          { name: 'अर्थशास्त्र परिचय', total: 1 },
+          { name: 'अर्थव्यवस्था एवं इसके क्षेत्र', total: 1 },
+          { name: 'GDP, NDP, GNP, NNP', total: 1 },
+          { name: 'राष्ट्रीय आय', total: 2 },
+          { name: 'बेरोजगारी', total: 2 },
+          { name: 'गरीबी (POVERTY)', total: 1 },
+          { name: 'मुद्रा (MONEY)', total: 1 },
+          { name: 'बैंकिंग प्रणाली', total: 4 },
+          { name: 'मुद्रा स्फीति', total: 3 },
+          { name: 'Previous year question', total: 1 },
+          { name: 'पूंजी बाजार', total: 3 },
+          { name: 'बजट', total: 5 },
+          { name: 'भुगतान संतुलन', total: 2 },
+          { name: 'अर्थव्यवस्था में कृषि क्षेत्र', total: 2 },
+          { name: 'अर्थव्यवस्था में सेवा क्षेत्र', total: 2 },
+          { name: 'उदारीकरण, निजीकरण और वैश्वीकरण', total: 1 },
+          { name: 'अंतर्राष्ट्रीय संस्थाएँ', total: 4 },
+          { name: 'पंचवर्षीय योजनाएँ', total: 3 },
+          { name: 'कल्याणकारी योजनाएं', total: 4 }
+        ]
+      }
+    ];
+
+    // Exact 11-Slot Daily Timetable
+    const DEFAULT_TIMETABLE = [
+      { id: 'slot_1', baseStart: 390, baseEnd: 570, time: '06:30 AM - 09:30 AM', subject: 'MATH', durationMins: 180, locked: true, done: false },
+      { id: 'slot_2', baseStart: 570, baseEnd: 630, time: '09:30 AM - 10:30 AM', subject: 'HISTORY', durationMins: 60, locked: false, done: false },
+      { id: 'slot_3', baseStart: 630, baseEnd: 690, time: '10:30 AM - 11:30 AM', subject: 'PHYSICS', durationMins: 60, locked: false, done: false },
+      { id: 'slot_4', baseStart: 690, baseEnd: 720, time: '11:30 AM - 12:00 PM', subject: 'GEOGRAPHY', durationMins: 30, locked: false, done: false },
+      { id: 'slot_5', baseStart: 810, baseEnd: 870, time: '01:30 PM - 02:30 PM', subject: 'REASONING', durationMins: 60, locked: false, done: false },
+      { id: 'slot_6', baseStart: 870, baseEnd: 930, time: '02:30 PM - 03:30 PM', subject: 'BIOLOGY', durationMins: 60, locked: false, done: false },
+      { id: 'slot_7', baseStart: 930, baseEnd: 960, time: '03:30 PM - 04:00 PM', subject: 'CHEMISTRY', durationMins: 30, locked: false, done: false },
+      { id: 'slot_8', baseStart: 1080, baseEnd: 1110, time: '06:00 PM - 06:30 PM', subject: 'POLITY', durationMins: 30, locked: false, done: false },
+      { id: 'slot_9', baseStart: 1110, baseEnd: 1140, time: '06:30 PM - 07:00 PM', subject: 'STATIC GK', durationMins: 30, locked: false, done: false },
+      { id: 'slot_10', baseStart: 1140, baseEnd: 1200, time: '07:00 PM - 08:00 PM', subject: 'ENGLISH', durationMins: 60, locked: false, done: false },
+      { id: 'slot_11', baseStart: 1200, baseEnd: 1230, time: '08:00 PM - 08:30 PM', subject: 'PUNJAB GK', durationMins: 30, locked: false, done: false }
+    ];
+
+    const SUBJECT_ALIASES = {
+      math: 'maths',
+      maths: 'maths',
+      mathematics: 'maths',
+      reasoning: 'reasoning',
+      bio: 'biology',
+      biology: 'biology',
+      phy: 'physics',
+      physics: 'physics',
+      geo: 'geography',
+      geography: 'geography',
+      hist: 'history',
+      history: 'history',
+      chem: 'chemistry',
+      chemistry: 'chemistry',
+      eco: 'economics',
+      economics: 'economics'
+    };
+
+    // App State
+    let appState = {
+      activeTab: 'syllabus',
+      autoSyncEnabled: true,
+      shiftOffsetMins: 0,
+      subjects: [],
+      timetable: []
+    };
+
+    // UI State
+    let viewMode = 'home'; // 'home' | 'subject' | 'chapter'
+    let selectedSubjectId = null;
+    let selectedChapterIndex = null;
+    let chapterSearchTerm = '';
+    let bulkMode = 'auto';
+    let deferredInstallPrompt = null;
+    let toastTimer = null;
+
+    // SVG Helpers
+    const ICONS = {
+      folder: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>',
+      trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>',
+      edit: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>',
+      check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+      back: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>'
+    };
+
+    // PWA Install Prompt
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function () {
+          deferredInstallPrompt = null;
+        }).catch(function () {
+          openModal('installModal');
+        });
+      } else {
+        openModal('installModal');
+      }
+    }
+
+    // Utility Helpers
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatPct(done, total) {
+      if (!total || total <= 0) return '0.00';
+      return ((done / total) * 100).toFixed(2);
+    }
+
+    function formatMinsTo12Hr(totalMins) {
+      const normalized = ((totalMins % 1440) + 1440) % 1440;
+      const hrs24 = Math.floor(normalized / 60);
+      const mins = normalized % 60;
+      const period = hrs24 >= 12 ? 'PM' : 'AM';
+      let hrs12 = hrs24 % 12;
+      if (hrs12 === 0) hrs12 = 12;
+      return String(hrs12).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ' ' + period;
+    }
+
+    function formatMinsTo24Hr(totalMins) {
+      const normalized = ((totalMins % 1440) + 1440) % 1440;
+      const hrs24 = Math.floor(normalized / 60);
+      const mins = normalized % 60;
+      return String(hrs24).padStart(2, '0') + ':' + String(mins).padStart(2, '0');
+    }
+
+    function buildTimeRange(startMins, endMins) {
+      return formatMinsTo12Hr(startMins) + ' - ' + formatMinsTo12Hr(endMins);
+    }
+
+    function toTitleCase(str) {
+      return String(str)
+        .toLowerCase()
+        .split(' ')
+        .filter(Boolean)
+        .map(function (w) {
+          return w === 'gk' ? 'GK' : w.charAt(0).toUpperCase() + w.slice(1);
+        })
+        .join(' ');
+    }
+
+    // State Initialization
+    function buildDefaultSubjects() {
+      return DEFAULT_SYLLABUS.map(function (subj) {
+        return {
+          id: subj.id,
+          name: subj.name,
+          directClasses: Boolean(subj.directClasses),
+          chapters: subj.chapters.map(function (ch) {
+            return {
+              name: ch.name,
+              classes: new Array(ch.total).fill(false)
+            };
+          })
+        };
+      });
+    }
+
+    function buildDefaultTimetable() {
+      return DEFAULT_TIMETABLE.map(function (sl) {
+        return {
+          id: sl.id,
+          baseStart: sl.baseStart,
+          baseEnd: sl.baseEnd,
+          time: sl.time,
+          subject: sl.subject,
+          durationMins: sl.durationMins,
+          locked: Boolean(sl.locked),
+          done: false
+        };
+      });
+    }
+
+    function buildDefaultState() {
+      return {
+        activeTab: 'syllabus',
+        autoSyncEnabled: true,
+        shiftOffsetMins: 0,
+        subjects: buildDefaultSubjects(),
+        timetable: buildDefaultTimetable()
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          appState = buildDefaultState();
+          saveState();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.subjects) || !Array.isArray(parsed.timetable)) {
+          appState = buildDefaultState();
+          saveState();
+          return;
+        }
+        appState = {
+          activeTab: parsed.activeTab === 'timetable' ? 'timetable' : 'syllabus',
+          autoSyncEnabled: typeof parsed.autoSyncEnabled === 'boolean' ? parsed.autoSyncEnabled : true,
+          shiftOffsetMins: typeof parsed.shiftOffsetMins === 'number' && !isNaN(parsed.shiftOffsetMins) ? parsed.shiftOffsetMins : 0,
+          subjects: parsed.subjects,
+          timetable: parsed.timetable.length > 0 ? parsed.timetable : buildDefaultTimetable()
+        };
+      } catch (e) {
+        appState = buildDefaultState();
+      }
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Storage full! Please export a JSON backup.');
+      }
+    }
+
+    // Navigation
+    function switchMainTab(tab) {
+      appState.activeTab = tab;
+      saveState();
+      render();
+    }
+
+    function navigateHome() {
+      viewMode = 'home';
+      selectedSubjectId = null;
+      selectedChapterIndex = null;
+      chapterSearchTerm = '';
+      render();
+    }
+
+    function openSubject(subjectId) {
+      const subj = appState.subjects.find(function (s) { return s.id === subjectId; });
+      if (!subj) return;
+      selectedSubjectId = subjectId;
+      chapterSearchTerm = '';
+      if (subj.directClasses && subj.chapters.length === 1) {
+        selectedChapterIndex = 0;
+        viewMode = 'chapter';
+      } else {
+        selectedChapterIndex = null;
+        viewMode = 'subject';
+      }
+      render();
+    }
+
+    function openChapter(chapterIdx) {
+      selectedChapterIndex = chapterIdx;
+      viewMode = 'chapter';
+      render();
+    }
+
+    function goBack() {
+      if (viewMode === 'chapter') {
+        const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+        if (subj && subj.directClasses && subj.chapters.length === 1) {
+          navigateHome();
+        } else {
+          viewMode = 'subject';
+          selectedChapterIndex = null;
+          render();
+        }
+      } else {
+        navigateHome();
+      }
+    }
+
+    // Stats Helpers
+    function getSubjectStats(subj) {
+      let total = 0;
+      let done = 0;
+      for (let i = 0; i < subj.chapters.length; i++) {
+        const cls = subj.chapters[i].classes;
+        total += cls.length;
+        for (let j = 0; j < cls.length; j++) {
+          if (cls[j]) done++;
+        }
+      }
+      return {
+        chaptersCount: subj.chapters.length,
+        total: total,
+        done: done,
+        pct: formatPct(done, total)
+      };
+    }
+
+    function getGlobalStats() {
+      let total = 0;
+      let done = 0;
+      for (let i = 0; i < appState.subjects.length; i++) {
+        const s = getSubjectStats(appState.subjects[i]);
+        total += s.total;
+        done += s.done;
+      }
+      return {
+        subjectsCount: appState.subjects.length,
+        total: total,
+        done: done,
+        remaining: total - done,
+        pct: formatPct(done, total)
+      };
+    }
+
+    // Rendering
+    function render() {
+      const isSyllabus = appState.activeTab === 'syllabus';
+      document.getElementById('tabBtnSyllabus').className = 'nav-tab' + (isSyllabus ? ' active' : '');
+      document.getElementById('tabBtnTimetable').className = 'nav-tab' + (!isSyllabus ? ' active' : '');
+      document.getElementById('sectionSyllabus').classList.toggle('hidden', !isSyllabus);
+      document.getElementById('sectionTimetable').classList.toggle('hidden', isSyllabus);
+
+      renderSyllabus();
+      renderTimetable();
+    }
+
+    function renderSyllabus() {
+      const st = getGlobalStats();
+      document.getElementById('headerPctPill').textContent = st.pct + '%';
+      document.getElementById('tabSyllabusText').textContent = 'Syllabus (' + st.total + ')';
+      document.getElementById('overallPctText').textContent = st.pct + '%';
+      document.getElementById('overallCountText').textContent = st.done + ' / ' + st.total + ' Classes';
+      document.getElementById('overallMetaText').textContent =
+        st.subjectsCount === 0
+          ? 'No subjects yet. Use "+ Bulk Add" to create one.'
+          : st.remaining + ' classes remaining across ' + st.subjectsCount + ' subjects';
+      document.getElementById('overallProgressBar').style.width = st.pct + '%';
+
+      // Breadcrumbs
+      const bc = document.getElementById('breadcrumbBar');
+      const activeSubj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      let bcHtml = '<button type="button" class="crumb-btn' + (viewMode === 'home' ? ' active' : '') + '" onclick="navigateHome()">All Subjects</button>';
+      if ((viewMode === 'subject' || viewMode === 'chapter') && activeSubj) {
+        bcHtml += '<span>›</span><button type="button" class="crumb-btn' + (viewMode === 'subject' ? ' active' : '') + '" onclick="openSubject(\'' + activeSubj.id + '\')">' + escapeHTML(activeSubj.name) + '</button>';
+      }
+      if (viewMode === 'chapter' && activeSubj && activeSubj.chapters[selectedChapterIndex]) {
+        bcHtml += '<span>›</span><span class="crumb-btn active">' + escapeHTML(activeSubj.chapters[selectedChapterIndex].name) + '</span>';
+      }
+      bc.innerHTML = bcHtml;
+
+      const container = document.getElementById('syllabusContainer');
+      if (viewMode === 'home') {
+        renderSubjectsView(container);
+      } else if (viewMode === 'subject') {
+        renderChaptersView(container);
+      } else {
+        renderClassesView(container);
+      }
+    }
+
+    function renderSubjectsView(container) {
+      if (appState.subjects.length === 0) {
+        container.innerHTML = '<div class="card" style="text-align:center; padding:32px;"><p style="color:var(--text-muted); margin-bottom:12px;">Koi subject folder nahi hai.</p><button type="button" class="btn btn-primary" onclick="openBulkModal()">+ Bulk Add Subject</button></div>';
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < appState.subjects.length; i++) {
+        const subj = appState.subjects[i];
+        const s = getSubjectStats(subj);
+        const isDone = s.total > 0 && s.done === s.total;
+        const meta = subj.directClasses && s.chaptersCount === 1
+          ? 'Direct View • 1 to ' + s.total + ' Classes'
+          : s.chaptersCount + ' Chapters • ' + s.total + ' Classes';
+
+        html +=
+          '<div class="subject-card" onclick="openSubject(\'' + subj.id + '\')">' +
+            '<div class="card-head">' +
+              '<div style="display:flex; gap:12px; align-items:center; min-width:0;">' +
+                '<div class="folder-icon">' + ICONS.folder + '</div>' +
+                '<div style="min-width:0;">' +
+                  '<div class="subject-name">' + escapeHTML(subj.name) + '</div>' +
+                  '<div class="subject-meta">' + meta + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:6px; align-items:center;">' +
+                '<span class="badge ' + (isDone ? 'badge-emerald' : 'badge-indigo') + '">' + s.pct + '%</span>' +
+                '<button type="button" class="btn btn-icon btn-sm btn-danger" title="Delete Subject" onclick="promptDeleteSubject(event, \'' + subj.id + '\')">' + ICONS.trash + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="progress-track sm"><div class="progress-fill' + (isDone ? ' done' : '') + '" style="width:' + s.pct + '%;"></div></div>' +
+              '<div class="card-foot">' +
+                '<span><strong style="color:#fff;">' + s.done + '</strong> / ' + s.total + ' Classes</span>' +
+                '<span style="color:#a5b4fc; font-weight:700;">Open →</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      container.innerHTML = '<div class="grid-subjects">' + html + '</div>';
+    }
+
+    function renderChaptersView(container) {
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj) return navigateHome();
+      const s = getSubjectStats(subj);
+      const q = chapterSearchTerm.trim().toLowerCase();
+
+      let cards = '';
+      for (let i = 0; i < subj.chapters.length; i++) {
+        const ch = subj.chapters[i];
+        if (q && ch.name.toLowerCase().indexOf(q) === -1) continue;
+        const total = ch.classes.length;
+        let done = 0;
+        for (let j = 0; j < total; j++) if (ch.classes[j]) done++;
+        const pct = formatPct(done, total);
+        const isDone = total > 0 && done === total;
+
+        cards +=
+          '<div class="chapter-card' + (isDone ? ' is-done' : '') + '">' +
+            '<div class="card-head">' +
+              '<div style="cursor:pointer; flex:1; min-width:0;" onclick="openChapter(' + i + ')">' +
+                '<div style="font-size:11px; color:var(--text-dim); font-weight:700;">Chapter ' + (i + 1) + '</div>' +
+                '<div style="font-size:14px; font-weight:800; color:#fff; margin-top:2px;">' + escapeHTML(ch.name) + '</div>' +
+              '</div>' +
+              '<div style="display:flex; gap:4px; flex-shrink:0;">' +
+                '<button type="button" class="btn btn-icon btn-sm ' + (isDone ? 'btn-emerald' : '') + '" title="Toggle Complete" onclick="toggleChapterComplete(' + i + ')">' + ICONS.check + '</button>' +
+                '<button type="button" class="btn btn-icon btn-sm" title="Edit Count" onclick="openEditChapterModal(' + i + ')">' + ICONS.edit + '</button>' +
+                '<button type="button" class="btn btn-icon btn-sm btn-danger" title="Delete Chapter" onclick="promptDeleteChapter(' + i + ')">' + ICONS.trash + '</button>' +
+              '</div>' +
+            '</div>' +
+            '<div style="cursor:pointer;" onclick="openChapter(' + i + ')">' +
+              '<div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">' +
+                '<span style="color:var(--text-muted);"><strong style="color:#fff;">' + done + '</strong> / ' + total + ' Classes</span>' +
+                '<span style="font-weight:800; color:' + (isDone ? '#34d399' : '#a5b4fc') + ';">' + pct + '%</span>' +
+              '</div>' +
+              '<div class="progress-track sm"><div class="progress-fill' + (isDone ? ' done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      if (!cards) {
+        cards = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">Koi chapter nahi mila.</div>';
+      }
+
+      container.innerHTML =
+        '<div class="sticky-back-bar">' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="navigateHome()">' + ICONS.back + '<span>Back to Subjects</span></button>' +
+          '<span class="badge badge-indigo">' + escapeHTML(subj.name) + ': ' + s.pct + '% (' + s.done + '/' + s.total + ')</span>' +
+        '</div>' +
+        '<div class="card" style="margin-bottom:14px;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">' +
+            '<div>' +
+              '<h2 style="font-size:20px; font-weight:800; color:#fff;">' + escapeHTML(subj.name) + '</h2>' +
+              '<p style="font-size:12px; color:var(--text-muted);">' + s.done + ' of ' + s.total + ' classes completed • ' + s.chaptersCount + ' chapters</p>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm" onclick="openAddChapterModal()">+ Add Chapter</button>' +
+              '<button type="button" class="btn btn-sm btn-primary" onclick="openBulkModal(\'' + subj.id + '\')">+ Bulk Chapters</button>' +
+              '<button type="button" class="btn btn-sm btn-danger" onclick="promptDeleteSubject(event, \'' + subj.id + '\')">' + ICONS.trash + ' Delete Subject</button>' +
+            '</div>' +
+          '</div>' +
+          '<input type="text" class="input" placeholder="Search chapter in ' + escapeHTML(subj.name) + '..." value="' + escapeHTML(chapterSearchTerm) + '" oninput="handleSearch(this.value)" />' +
+        '</div>' +
+        '<div class="grid-chapters">' + cards + '</div>';
+    }
+
+    function renderClassesView(container) {
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj) return navigateHome();
+      const ch = subj.chapters[selectedChapterIndex];
+      if (!ch) return openSubject(subj.id);
+
+      const total = ch.classes.length;
+      let done = 0;
+      for (let i = 0; i < total; i++) if (ch.classes[i]) done++;
+      const pct = formatPct(done, total);
+      const isDone = total > 0 && done === total;
+      const backLabel = subj.directClasses && subj.chapters.length === 1 ? 'Back to Subjects' : 'Back to ' + escapeHTML(subj.name);
+
+      let boxes = '';
+      for (let i = 0; i < total; i++) {
+        const checked = ch.classes[i];
+        boxes +=
+          '<div class="class-box' + (checked ? ' checked' : '') + '" onclick="toggleSingleClass(' + i + ')">' +
+            '<div style="display:flex; align-items:center; gap:9px;">' +
+              '<div class="check-circle' + (checked ? ' checked' : '') + '">' + (checked ? ICONS.check : '') + '</div>' +
+              '<span class="class-label">Class ' + (i + 1) + '</span>' +
+            '</div>' +
+            '<span class="badge ' + (checked ? 'badge-emerald' : '') + '" style="font-size:10px;">' + (checked ? 'Done' : 'Pending') + '</span>' +
+          '</div>';
+      }
+
+      container.innerHTML =
+        '<div class="sticky-back-bar">' +
+          '<button type="button" class="btn btn-primary btn-sm" onclick="goBack()">' + ICONS.back + '<span>' + backLabel + '</span></button>' +
+          '<span class="badge badge-emerald">' + pct + '% (' + done + '/' + total + ')</span>' +
+        '</div>' +
+        '<div class="card" style="margin-bottom:14px;">' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">' +
+            '<div>' +
+              '<div style="display:flex; gap:6px; margin-bottom:4px;">' +
+                '<span class="badge badge-indigo">' + escapeHTML(subj.name) + '</span>' +
+                '<span class="badge badge-emerald">' + pct + '%</span>' +
+              '</div>' +
+              '<h2 style="font-size:19px; font-weight:800; color:#fff;">' + escapeHTML(ch.name) + '</h2>' +
+              '<p style="font-size:12px; color:var(--text-muted);">' + done + ' / ' + total + ' classes completed</p>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-sm btn-emerald" onclick="toggleChapterComplete(' + selectedChapterIndex + ')">' + (isDone ? 'Reset Chapter' : 'Mark All Done') + '</button>' +
+              '<button type="button" class="btn btn-sm" onclick="openEditChapterModal(' + selectedChapterIndex + ')">' + ICONS.edit + ' Edit Count</button>' +
+              '<button type="button" class="btn btn-sm" onclick="adjustClassCount(1)">+ Class</button>' +
+              '<button type="button" class="btn btn-sm btn-danger" onclick="adjustClassCount(-1)">- Class</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="progress-track sm" style="margin-top:12px;"><div class="progress-fill' + (isDone ? ' done' : '') + '" style="width:' + pct + '%;"></div></div>' +
+        '</div>' +
+        '<div class="grid-classes">' + boxes + '</div>';
+    }
+
+    function handleSearch(val) {
+      chapterSearchTerm = val;
+      render();
+    }
+
+    // Syllabus Mutations
+    function toggleSingleClass(idx) {
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj || !subj.chapters[selectedChapterIndex]) return;
+      const ch = subj.chapters[selectedChapterIndex];
+      ch.classes[idx] = !ch.classes[idx];
+      saveState();
+      render();
+    }
+
+    function toggleChapterComplete(chIdx) {
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj || !subj.chapters[chIdx]) return;
+      const ch = subj.chapters[chIdx];
+      const allDone = ch.classes.every(Boolean);
+      ch.classes = ch.classes.map(function () { return !allDone; });
+      saveState();
+      render();
+      showToast(!allDone ? 'Chapter marked complete!' : 'Chapter reset!');
+    }
+
+    function adjustClassCount(delta) {
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj || !subj.chapters[selectedChapterIndex]) return;
+      const ch = subj.chapters[selectedChapterIndex];
+      if (delta > 0) {
+        ch.classes.push(false);
+        showToast('+1 class added (Total: ' + ch.classes.length + ')');
+      } else if (delta < 0 && ch.classes.length > 1) {
+        ch.classes.pop();
+        showToast('-1 class removed (Total: ' + ch.classes.length + ')');
+      } else {
+        showToast('Kam se kam 1 class honi chahiye.');
+        return;
+      }
+      if (subj.directClasses && subj.chapters.length === 1) {
+        ch.name = 'All Chapters Combined (Class 1 to ' + ch.classes.length + ')';
+      }
+      saveState();
+      render();
+    }
+
+    function openAddChapterModal() {
+      document.getElementById('newChapterName').value = '';
+      document.getElementById('newChapterCount').value = '5';
+      openModal('addChapterModal');
+    }
+
+    function handleAddChapterSubmit(e) {
+      e.preventDefault();
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj) return;
+      const name = document.getElementById('newChapterName').value.trim();
+      const count = Math.max(1, Math.min(300, parseInt(document.getElementById('newChapterCount').value, 10) || 1));
+      if (!name) return;
+      subj.chapters.push({ name: name, classes: new Array(count).fill(false) });
+      if (subj.chapters.length > 1) subj.directClasses = false;
+      saveState();
+      closeModal('addChapterModal');
+      render();
+      showToast('Chapter "' + name + '" added!');
+    }
+
+    function openEditChapterModal(chIdx) {
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj || !subj.chapters[chIdx]) return;
+      document.getElementById('editChapterIdx').value = String(chIdx);
+      document.getElementById('editChapterName').value = subj.chapters[chIdx].name;
+      document.getElementById('editChapterCount').value = String(subj.chapters[chIdx].classes.length);
+      openModal('editChapterModal');
+    }
+
+    function handleEditChapterSubmit(e) {
+      e.preventDefault();
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj) return;
+      const idx = parseInt(document.getElementById('editChapterIdx').value, 10);
+      const ch = subj.chapters[idx];
+      if (!ch) return;
+      const newName = document.getElementById('editChapterName').value.trim();
+      const newCount = Math.max(1, Math.min(500, parseInt(document.getElementById('editChapterCount').value, 10) || 1));
+      if (!newName) return;
+      ch.name = newName;
+      if (newCount > ch.classes.length) {
+        const add = newCount - ch.classes.length;
+        for (let i = 0; i < add; i++) ch.classes.push(false);
+      } else if (newCount < ch.classes.length) {
+        ch.classes.length = newCount;
+      }
+      saveState();
+      closeModal('editChapterModal');
+      render();
+      showToast('Chapter count updated!');
+    }
+
+    function promptDeleteSubject(e, subjId) {
+      if (e) e.stopPropagation();
+      const subj = appState.subjects.find(function (s) { return s.id === subjId; });
+      if (!subj) return;
+      const s = getSubjectStats(subj);
+      openConfirm(
+        'Delete Subject?',
+        'Kya aap "' + subj.name + '" (' + s.total + ' classes) delete karna chahte hain?',
+        function () {
+          appState.subjects = appState.subjects.filter(function (x) { return x.id !== subjId; });
+          saveState();
+          navigateHome();
+          showToast('Subject "' + subj.name + '" deleted!');
+        }
+      );
+    }
+
+    function promptDeleteChapter(chIdx) {
+      const subj = appState.subjects.find(function (s) { return s.id === selectedSubjectId; });
+      if (!subj || !subj.chapters[chIdx]) return;
+      const chName = subj.chapters[chIdx].name;
+      openConfirm(
+        'Delete Chapter?',
+        'Kya aap "' + chName + '" delete karna chahte hain?',
+        function () {
+          subj.chapters.splice(chIdx, 1);
+          saveState();
+          render();
+          showToast('Chapter deleted!');
+        }
+      );
+    }
+
+    // Timetable Rendering & Smart Auto-Sync
+    function findMatchingSubject(slotName) {
+      const clean = String(slotName || '').trim().toLowerCase();
+      if (!clean) return null;
+      const alias = SUBJECT_ALIASES[clean] || clean;
+      for (let i = 0; i < appState.subjects.length; i++) {
+        const subj = appState.subjects[i];
+        const lower = subj.name.trim().toLowerCase();
+        if (lower === alias || lower === clean || subj.id.toLowerCase() === alias) {
+          return subj;
+        }
+      }
+      return null;
+    }
+
+    function renderTimetable() {
+      const total = appState.timetable.length;
+      let done = 0;
+      let totalMins = 0;
+      let doneMins = 0;
+      for (let i = 0; i < total; i++) {
+        const sl = appState.timetable[i];
+        totalMins += Number(sl.durationMins) || 30;
+        if (sl.done) {
+          done++;
+          doneMins += Number(sl.durationMins) || 30;
+        }
+      }
+
+      const pct = formatPct(done, total);
+      document.getElementById('tabTimetableText').textContent = 'Daily Timetable (' + done + '/' + total + ')';
+      document.getElementById('ttPctText').textContent = pct + '%';
+      document.getElementById('ttCountText').textContent = done + ' / ' + total + ' Slots Done';
+      document.getElementById('ttHoursText').textContent = 'Completed: ' + (doneMins / 60).toFixed(1) + ' hrs / Total: ' + (totalMins / 60).toFixed(1) + ' hrs';
+      document.getElementById('ttProgressBar').style.width = pct + '%';
+
+      const syncBtn = document.getElementById('autoSyncBtn');
+      syncBtn.textContent = appState.autoSyncEnabled ? '🔄 Auto-Sync: ON' : '⏸️ Auto-Sync: OFF';
+      syncBtn.className = appState.autoSyncEnabled ? 'btn btn-emerald' : 'btn';
+
+      const first = appState.timetable[0];
+      if (first) {
+        document.getElementById('mathLockBadge').textContent = '🔒 ' + first.subject + ' (' + first.time + ') Locked';
+      }
+
+      const offset = Number(appState.shiftOffsetMins) || 0;
+      const shiftBadge = document.getElementById('shiftBadge');
+      const shiftStartText = document.getElementById('shiftStartText');
+      const startStr = formatMinsTo12Hr(390 + offset);
+      if (offset !== 0) {
+        const sign = offset > 0 ? '+' : '';
+        shiftBadge.classList.remove('hidden');
+        shiftBadge.textContent = '⏰ Shifted ' + sign + offset + 'm (' + startStr + ')';
+        shiftStartText.textContent = 'Start: ' + startStr + ' (' + sign + offset + 'm)';
+      } else {
+        shiftBadge.classList.add('hidden');
+        shiftStartText.textContent = 'Start: 06:30 AM (On Time)';
+      }
+
+      let html = '';
+      for (let i = 0; i < total; i++) {
+        const sl = appState.timetable[i];
+        const linked = findMatchingSubject(sl.subject);
+        const durLabel = sl.durationMins === 180 ? '3 Hrs' : sl.durationMins === 60 ? '1 Hr' : '30 Mins';
+
+        html +=
+          '<div class="slot-row' + (sl.locked ? ' locked' : '') + (sl.done ? ' done' : '') + '">' +
+            '<div class="slot-main" onclick="toggleTimetableSlot(' + i + ')">' +
+              '<div class="check-circle round' + (sl.done ? ' checked' : '') + '">' + (sl.done ? ICONS.check : '') + '</div>' +
+              '<div style="min-width:0;">' +
+                '<div class="slot-badges">' +
+                  '<span class="slot-time">' + escapeHTML(sl.time) + '</span>' +
+                  '<span class="badge">' + durLabel + '</span>' +
+                  (sl.locked ? '<span class="badge badge-amber">🔒 Fixed</span>' : '') +
+                  (appState.autoSyncEnabled
+                    ? (linked
+                        ? '<span class="badge badge-emerald">🔗 ' + escapeHTML(linked.name) + '</span>'
+                        : '<span class="badge">No Folder</span>')
+                    : '') +
+                '</div>' +
+                '<div class="slot-subject">' + escapeHTML(sl.subject) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+
+      document.getElementById('timetableContainer').innerHTML = html;
+    }
+
+    function toggleAutoSync() {
+      appState.autoSyncEnabled = !appState.autoSyncEnabled;
+      saveState();
+      render();
+      showToast(appState.autoSyncEnabled ? 'Smart Auto-Sync ON!' : 'Smart Auto-Sync OFF!');
+    }
+
+    function toggleTimetableSlot(idx) {
+      const sl = appState.timetable[idx];
+      if (!sl) return;
+      const markingDone = !sl.done;
+      sl.done = markingDone;
+
+      if (!markingDone || !appState.autoSyncEnabled) {
+        saveState();
+        render();
+        return;
+      }
+
+      const matched = findMatchingSubject(sl.subject);
+      if (!matched) {
+        saveState();
+        render();
+        const subjName = sl.subject;
+        showToast(
+          '"' + subjName + '" ka syllabus folder nahi hai.',
+          '+ Create Folder & Sync',
+          function () {
+            const title = toTitleCase(subjName);
+            const newSubj = {
+              id: 'custom_' + Date.now(),
+              name: title,
+              directClasses: true,
+              chapters: [{ name: 'All Chapters Combined (Class 1 to 20)', classes: new Array(20).fill(false) }]
+            };
+            newSubj.chapters[0].classes[0] = true;
+            appState.subjects.push(newSubj);
+            saveState();
+            render();
+            showToast('"' + title + '" folder created & Class 1 synced!');
+          },
+          6000
+        );
+        return;
+      }
+
+      // Find next pending class
+      let chIdx = -1;
+      let clsIdx = -1;
+      for (let c = 0; c < matched.chapters.length; c++) {
+        const arr = matched.chapters[c].classes;
+        for (let k = 0; k < arr.length; k++) {
+          if (!arr[k]) {
+            chIdx = c;
+            clsIdx = k;
+            break;
+          }
+        }
+        if (chIdx !== -1) break;
+      }
+
+      if (chIdx === -1) {
+        saveState();
+        render();
+        showToast(matched.name + ' ka poora syllabus 100% complete hai!');
+        return;
+      }
+
+      matched.chapters[chIdx].classes[clsIdx] = true;
+      saveState();
+      render();
+
+      const chName = matched.chapters[chIdx].name;
+      showToast(
+        'Synced: ' + matched.name + ' → ' + (matched.directClasses ? 'Class ' + (clsIdx + 1) : chName + ' (Class ' + (clsIdx + 1) + ')'),
+        'Undo',
+        function () {
+          sl.done = false;
+          if (matched.chapters[chIdx]) matched.chapters[chIdx].classes[clsIdx] = false;
+          saveState();
+          render();
+          showToast('Auto-Sync undone!');
+        },
+        5500
+      );
+    }
+
+    function applyOffset(newOffset) {
+      const clamped = Math.max(-180, Math.min(360, newOffset));
+      appState.shiftOffsetMins = clamped;
+      for (let i = 0; i < appState.timetable.length; i++) {
+        const sl = appState.timetable[i];
+        sl.time = buildTimeRange(sl.baseStart + clamped, sl.baseEnd + clamped);
+      }
+      document.getElementById('lateMinsInput').value = String(clamped);
+      document.getElementById('startTimePicker').value = formatMinsTo24Hr(390 + clamped);
+      saveState();
+      render();
+      showToast(clamped === 0 ? 'Schedule reset to 06:30 AM!' : 'Schedule shifted ' + (clamped > 0 ? '+' : '') + clamped + 'm!');
+    }
+
+    function addShiftMinutes(delta) {
+      applyOffset((Number(appState.shiftOffsetMins) || 0) + delta);
+    }
+
+    function applyLateMins() {
+      const val = parseInt(document.getElementById('lateMinsInput').value, 10);
+      if (isNaN(val)) return;
+      applyOffset(val);
+    }
+
+    function applyStartTime() {
+      const val = document.getElementById('startTimePicker').value;
+      if (!val || val.indexOf(':') === -1) return;
+      const parts = val.split(':');
+      const h = parseInt(parts[0], 10);
+      const m = parseInt(parts[1], 10);
+      if (isNaN(h) || isNaN(m)) return;
+      applyOffset(h * 60 + m - 390);
+    }
+
+    function resetScheduleShift() {
+      applyOffset(0);
+    }
+
+    function shuffleArray(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function shuffleTimetable() {
+      const groups = {};
+      for (let i = 0; i < appState.timetable.length; i++) {
+        const sl = appState.timetable[i];
+        if (sl.locked) continue;
+        const key = String(sl.durationMins);
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(i);
+      }
+
+      const keys = Object.keys(groups);
+      for (let k = 0; k < keys.length; k++) {
+        const indices = groups[keys[k]];
+        if (indices.length < 2) continue;
+        const orig = indices.map(function (idx) { return appState.timetable[idx].subject; });
+        let shuffled = shuffleArray(orig);
+        let tries = 0;
+        while (tries < 8 && shuffled.join('|') === orig.join('|')) {
+          shuffled = shuffleArray(orig);
+          tries++;
+        }
+        for (let m = 0; m < indices.length; m++) {
+          appState.timetable[indices[m]].subject = shuffled[m];
+          appState.timetable[indices[m]].done = false;
+        }
+      }
+
+      saveState();
+      render();
+      showToast('Routine shuffled! MATH locked in first slot.');
+    }
+
+    function resetTimetableTicks() {
+      for (let i = 0; i < appState.timetable.length; i++) {
+        appState.timetable[i].done = false;
+      }
+      saveState();
+      render();
+      showToast('Timetable ticks reset!');
+    }
+
+    function resetOriginalOrder() {
+      const offset = Number(appState.shiftOffsetMins) || 0;
+      const fresh = buildDefaultTimetable();
+      for (let i = 0; i < fresh.length; i++) {
+        fresh[i].time = buildTimeRange(fresh[i].baseStart + offset, fresh[i].baseEnd + offset);
+      }
+      appState.timetable = fresh;
+      saveState();
+      render();
+      showToast('Original timetable order restored!');
+    }
+
+    // Bulk Add Logic
+    function openBulkModal(preselectId) {
+      const sel = document.getElementById('bulkTargetSelect');
+      let opts = '<option value="NEW">+ Create New Subject Folder</option>';
+      for (let i = 0; i < appState.subjects.length; i++) {
+        opts += '<option value="' + appState.subjects[i].id + '">Add into: ' + escapeHTML(appState.subjects[i].name) + '</option>';
+      }
+      sel.innerHTML = opts;
+      sel.value = preselectId || (appState.activeTab === 'syllabus' && selectedSubjectId ? selectedSubjectId : 'NEW');
+      document.getElementById('bulkNewSubjectName').value = '';
+      setBulkMode('auto');
+      toggleBulkTargetUI();
+      openModal('bulkModal');
+    }
+
+    function toggleBulkTargetUI() {
+      const isNew = document.getElementById('bulkTargetSelect').value === 'NEW';
+      document.getElementById('bulkNewNameGroup').classList.toggle('hidden', !isNew);
+      document.getElementById('modeBtnDirect').classList.toggle('hidden', !isNew);
+      if (!isNew && bulkMode === 'direct') setBulkMode('auto');
+    }
+
+    function setBulkMode(mode) {
+      bulkMode = mode;
+      document.getElementById('modeBtnAuto').className = 'mode-btn' + (mode === 'auto' ? ' active' : '');
+      document.getElementById('modeBtnPaste').className = 'mode-btn' + (mode === 'paste' ? ' active' : '');
+      document.getElementById('modeBtnDirect').className = 'mode-btn' + (mode === 'direct' ? ' active' : '');
+      document.getElementById('panelAuto').classList.toggle('hidden', mode !== 'auto');
+      document.getElementById('panelPaste').classList.toggle('hidden', mode !== 'paste');
+      document.getElementById('panelDirect').classList.toggle('hidden', mode !== 'direct');
+    }
+
+    function applyPreset(prefix, chapters, classes) {
+      document.getElementById('autoPrefix').value = prefix;
+      document.getElementById('autoChapters').value = String(chapters);
+      document.getElementById('autoClasses').value = String(classes);
+    }
+
+    function fillPasteSample() {
+      document.getElementById('pasteInput').value =
+        'Awards & Honours - 4\nSports Current Affairs - 6\nAppointments - 3\nNational News - 8\nGovernment Schemes - 5';
+    }
+
+    function extractFirstNumber(str) {
+      const m = String(str).match(/\d+/);
+      return m ? parseInt(m[0], 10) : 0;
+    }
+
+    function handleBulkSubmit(e) {
+      e.preventDefault();
+      const target = document.getElementById('bulkTargetSelect').value;
+      const chapters = [];
+
+      if (bulkMode === 'auto') {
+        const prefix = document.getElementById('autoPrefix').value.trim() || 'Chapter';
+        const chCount = Math.max(1, Math.min(150, parseInt(document.getElementById('autoChapters').value, 10) || 1));
+        const clsCount = Math.max(1, Math.min(200, parseInt(document.getElementById('autoClasses').value, 10) || 1));
+        for (let i = 1; i <= chCount; i++) {
+          chapters.push({ name: prefix + ' ' + i, classes: new Array(clsCount).fill(false) });
+        }
+      } else if (bulkMode === 'paste') {
+        const lines = document.getElementById('pasteInput').value.split('\n');
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          if (!line) continue;
+          const parts = line.split(/[-–—:]/);
+          let name = line;
+          let count = 1;
+          if (parts.length >= 2) {
+            const num = extractFirstNumber(parts[parts.length - 1]);
+            if (num > 0) {
+              name = parts.slice(0, parts.length - 1).join(' ').trim();
+              count = num;
+            }
+          }
+          chapters.push({ name: name || ('Chapter ' + (i + 1)), classes: new Array(Math.max(1, Math.min(300, count))).fill(false) });
+        }
+      } else {
+        const count = Math.max(1, Math.min(500, parseInt(document.getElementById('directCountInput').value, 10) || 1));
+        chapters.push({ name: 'All Chapters Combined (Class 1 to ' + count + ')', classes: new Array(count).fill(false) });
+      }
+
+      if (chapters.length === 0) {
+        showToast('Kam se kam 1 chapter enter karein!');
+        return;
+      }
+
+      if (target === 'NEW') {
+        const name = document.getElementById('bulkNewSubjectName').value.trim();
+        if (!name) {
+          showToast('New subject name likhein!');
+          return;
+        }
+        appState.subjects.push({
+          id: 'custom_' + Date.now(),
+          name: name,
+          directClasses: bulkMode === 'direct',
+          chapters: chapters
+        });
+        saveState();
+        closeModal('bulkModal');
+        appState.activeTab = 'syllabus';
+        navigateHome();
+        showToast('"' + name + '" folder created!');
+      } else {
+        const subj = appState.subjects.find(function (s) { return s.id === target; });
+        if (!subj) return;
+        for (let i = 0; i < chapters.length; i++) subj.chapters.push(chapters[i]);
+        if (subj.chapters.length > 1) subj.directClasses = false;
+        saveState();
+        closeModal('bulkModal');
+        appState.activeTab = 'syllabus';
+        openSubject(subj.id);
+        showToast(chapters.length + ' chapters added to ' + subj.name + '!');
+      }
+    }
+
+    // Export / Import / Reset
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ app: 'StudyVault', state: appState }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'StudyVault_Backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON backup exported!');
+    }
+
+    function triggerImportBackup() {
+      const el = document.getElementById('importFileInput');
+      el.value = '';
+      el.click();
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const incoming = parsed && parsed.state ? parsed.state : parsed;
+          if (!incoming || !Array.isArray(incoming.subjects) || !Array.isArray(incoming.timetable)) {
+            showToast('Invalid JSON backup file!');
+            return;
+          }
+          appState.subjects = incoming.subjects;
+          appState.timetable = incoming.timetable;
+          appState.autoSyncEnabled = typeof incoming.autoSyncEnabled === 'boolean' ? incoming.autoSyncEnabled : true;
+          appState.shiftOffsetMins = typeof incoming.shiftOffsetMins === 'number' ? incoming.shiftOffsetMins : 0;
+          saveState();
+          navigateHome();
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast('Failed to read JSON file!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function promptResetAll() {
+      openConfirm(
+        'Reset Everything?',
+        'Saare ticks aur custom changes default (876 classes, 11 timetable slots) par reset ho jayenge.',
+        function () {
+          appState = buildDefaultState();
+          saveState();
+          navigateHome();
+          showToast('All data reset to default!');
+        }
+      );
+    }
+
+    // Modal & Toast Helpers
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openConfirm(title, msg, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMsg').textContent = msg;
+      document.getElementById('confirmOkBtn').onclick = function () {
+        closeModal('confirmModal');
+        onConfirm();
+      };
+      openModal('confirmModal');
+    }
+
+    function showToast(msg, actionLabel, actionCb, duration) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastText');
+      const btnEl = document.getElementById('toastActionBtn');
+
+      textEl.textContent = msg;
+      if (actionLabel && typeof actionCb === 'function') {
+        btnEl.textContent = actionLabel;
+        btnEl.classList.remove('hidden');
+        btnEl.onclick = function () {
+          banner.classList.add('hidden');
+          actionCb();
+        };
+      } else {
+        btnEl.classList.add('hidden');
+        btnEl.onclick = null;
+      }
+
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        banner.classList.add('hidden');
+      }, duration || 3200);
+    }
+
+    // Boot
+    document.addEventListener('DOMContentLoaded', function () {
+      loadState();
+      const offset = Number(appState.shiftOffsetMins) || 0;
+      document.getElementById('lateMinsInput').value = String(offset || 12);
+      document.getElementById('startTimePicker').value = formatMinsTo24Hr(390 + (offset || 12));
+      render();
+    });
+  </script>
+</body>
+</html>
